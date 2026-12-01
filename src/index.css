@@ -1,0 +1,901 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LOKAL VARIABLE FONTLAR (PWA Çevrimdışı Uyumlu — Toplam 66 KB)
+   - Gövde / UI & Tabular Rakamlar: Figtree (400..700, latin + latin-ext)
+   - Başlık / Display & Wordmark:   Sora (600..800, latin + latin-ext)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Figtree — latin-ext (Türkçe: ğ, Ğ, İ, ş, Ş) */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Figtree — latin (Türkçe: ı, ç, Ç, ö, Ö, ü, Ü dahil) */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Sora — latin-ext (Türkçe: ğ, Ğ, İ, ş, Ş) */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Sora — latin (Türkçe: ı, ç, Ç, ö, Ö, ü, Ü dahil) */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TEMA TOKEN SİSTEMİ — Sıcak / Otantik Editorial Tasarım Dili
+   Tüm renkler ve font aileleri burada tanımlanır; bileşenler yalnızca token kullanır.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Karanlık Tema (Varsayılan — Derin Grafit / Obsidyen) ───── */
+:root,
+[data-theme="dark"] {
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
+
+  --bg: #16151E;
+  /* Sıcak Alacakaranlık temel zemin — alt kenarla birebir uyumlu bitiş */
+  --bg-2: #1F1D2A;
+  /* İkincil sıcak yüzey */
+  --bg-gradient: linear-gradient(180deg, #211D30 0%, #181622 52%, #16151E 100%);
+  --bg-orb-1: radial-gradient(circle at 50% 50%, rgba(167, 139, 250, 0.20) 0%, rgba(251, 146, 60, 0.07) 44%, transparent 70%);
+  --bg-orb-2: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.12) 0%, rgba(52, 211, 153, 0.08) 44%, transparent 68%);
+  --bg-pattern-dot: rgba(235, 226, 245, 0.13);
+  --bg-contour-stroke: rgba(196, 181, 253, 0.11);
+  --bg-contour-stroke-2: rgba(253, 186, 116, 0.09);
+  --frame-shadow: 0 24px 80px rgba(10, 8, 18, 0.55);
+
+  --surface: rgba(34, 31, 46, 0.86);
+  /* Sıcak, davetkar alacakaranlık kart yüzeyi */
+  --surface-2: rgba(46, 42, 62, 0.90);
+  /* İkincil kart / buton yüzeyi */
+  --surface-hover: rgba(56, 51, 75, 0.94);
+  --surface-alt: rgba(34, 31, 46, 0.88);
+
+  /* Yumuşak inci tonlu ince sınır çizgileri */
+  --border: rgba(248, 242, 255, 0.09);
+  --border-strong: rgba(248, 242, 255, 0.15);
+  --border-focus: rgba(139, 124, 246, 0.62);
+
+  /* WCAG AA/AAA uyumlu sıcak tipografi kontrastları */
+  --text-primary: #F9F7F3;
+  /* Sıcak krem beyaz — gözü yormayan yumuşak parlaklık */
+  --text-secondary: #D4CEC8;
+  /* Sıcak taş grisi (WCAG AA+) */
+  --text-muted: #A69F9E;
+  /* Sıcak boz-gri ikincil etiketler (WCAG AA >= 4.5:1) */
+  --text-faint: #787176;
+  /* İnce detaylar */
+
+  /* Yüzen bar & modallar */
+  --nav-bg: rgba(31, 28, 43, 0.88);
+  --input-bg: rgba(31, 28, 43, 0.92);
+  --sheet-bg: #1E1C2A;
+  --overlay: rgba(12, 10, 20, 0.68);
+
+  /* Samimi ve Sıcak Vurgu (Accent) Renkleri */
+  --primary: #7E74F2;
+  /* Samimi Sıcak İris / Lavanta */
+  --primary-hover: #6D62E8;
+  --primary-light: #A9A1FF;
+  --primary-dim: rgba(126, 116, 242, 0.16);
+  --primary-glow: rgba(126, 116, 242, 0.34);
+
+  --success: #22C58B;
+  /* Taze nane / sıcak zümrüt */
+  --success-light: #4ADEA8;
+  --success-dim: rgba(34, 197, 139, 0.14);
+
+  --priority-low: #8C8899;
+  /* Yumuşak lavanta-gri */
+  --priority-medium: #FBBF24;
+  /* Sıcak bal kehribarı */
+  --priority-high: #FB7185;
+  /* Sıcak mercan gülü */
+
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Aydınlık Tema (Sıcak Şeftali & Sabah Işığı — Samimi ve Canlı) ── */
+[data-theme="light"] {
+  --bg: #F3E9DC;
+  /* Sıcak kum-şeftali temel zemin — alt kenarla birebir uyumlu bitiş */
+  --bg-2: #EBDDCB;
+  /* Sıcak bisküvi / latte ikincil yüzey */
+  --bg-gradient: linear-gradient(180deg, #F8EEE2 0%, #F4E9DB 52%, #F3E9DC 100%);
+  --bg-orb-1: radial-gradient(circle at 50% 50%, rgba(251, 146, 60, 0.26) 0%, rgba(244, 114, 182, 0.11) 44%, transparent 70%);
+  --bg-orb-2: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.22) 0%, rgba(45, 212, 191, 0.11) 46%, transparent 68%);
+  --bg-pattern-dot: rgba(138, 106, 84, 0.20);
+  --bg-contour-stroke: rgba(234, 115, 72, 0.18);
+  --bg-contour-stroke-2: rgba(102, 90, 224, 0.14);
+  --frame-shadow: 0 22px 64px rgba(92, 64, 42, 0.14);
+
+  --surface: rgba(255, 253, 250, 0.90);
+  /* Sıcak fildişi kart — şeftali-kum zeminin üzerinde net ayrışır */
+  --surface-2: rgba(247, 237, 224, 0.92);
+  /* Yumuşak krem-bisküvi ikincil yüzey */
+  --surface-hover: rgba(241, 227, 210, 0.96);
+  --surface-alt: rgba(255, 252, 248, 0.94);
+
+  --border: rgba(120, 86, 62, 0.11);
+  --border-strong: rgba(120, 86, 62, 0.18);
+  --border-focus: rgba(102, 90, 224, 0.52);
+
+  --text-primary: #221B16;
+  /* Sıcak koyu kahve-espresso (WCAG AAA) */
+  --text-secondary: #51443A;
+  /* Sıcak tarçın-kahve grisi (WCAG AA+) */
+  --text-muted: #726358;
+  /* Sıcak taş-toprak tonu (WCAG AA) */
+  --text-faint: #96867A;
+  /* Yardımcı sıcak gri */
+
+  --nav-bg: rgba(255, 251, 245, 0.90);
+  --input-bg: rgba(255, 253, 250, 0.96);
+  --sheet-bg: #FAF3E9;
+  --overlay: rgba(42, 30, 22, 0.38);
+
+  --primary: #665AE0;
+  /* Canlı sıcak iris-lavanta */
+  --primary-hover: #5548D4;
+  --primary-light: #7D72EE;
+  --primary-dim: rgba(102, 90, 224, 0.13);
+  --primary-glow: rgba(102, 90, 224, 0.28);
+
+  --success: #0D9668;
+  --success-light: #10B981;
+  --success-dim: rgba(13, 150, 104, 0.14);
+
+  --priority-low: #78716C;
+  --priority-medium: #D97706;
+  --priority-high: #E11D48;
+}
+
+/* Gündüz modunda kartlara sıcak ve hafif derinlik */
+[data-theme="light"] .bg-surface {
+  box-shadow: 0 2px 10px rgba(104, 72, 46, 0.05);
+}
+
+[data-theme="light"] .glass-nav {
+  box-shadow: 0 10px 30px rgba(104, 72, 46, 0.10);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GLOBAL STILLER & TİPOGRAFİ
+   ══════════════════════════════════════════════════════════════ */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  transition: background-color 260ms ease, color 220ms ease;
+}
+
+button,
+input,
+textarea,
+select,
+optgroup,
+option,
+::placeholder,
+svg text,
+svg tspan {
+  font-family: inherit;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
+  color: var(--text-primary);
+  letter-spacing: -0.008em;
+}
+
+/* Selamlama ("Günaydın"), Wordmark ("FlowDay") ve Sayfa Başlıkları */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+/* Kart ve Görev Başlıkları */
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-sans);
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+
+/* Büyük Harfli Bölüm Etiketleri ("BEKLEYEN GÖREVLER", "RUTİNLER" vb.) */
+.uppercase {
+  letter-spacing: 0.06em;
+}
+
+/* Yüzde, Sayaç, Süre ve İstatistik Rakamları — Hizalı Tabular Rakamlar */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   YARDIMCI SINIFLAR (Token Tabanlı)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Arka planlar */
+.bg-app {
+  background-color: var(--bg);
+}
+
+.bg-app-2 {
+  background-color: var(--bg-2);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface-2 {
+  background-color: var(--surface-2);
+}
+
+.bg-surface-alt {
+  background-color: var(--surface-alt);
+}
+
+/* Metinler */
+.text-app-primary {
+  color: var(--text-primary);
+}
+
+.text-app-secondary {
+  color: var(--text-secondary);
+}
+
+.text-app-muted {
+  color: var(--text-muted);
+}
+
+.text-app-faint {
+  color: var(--text-faint);
+}
+
+/* Kenarlıklar */
+.border-app {
+  border-color: var(--border);
+}
+
+.border-app-strong {
+  border-color: var(--border-strong);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   iOS SAFE AREA YARDIMCILARI
+   ══════════════════════════════════════════════════════════════ */
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe-14 {
+  padding-top: calc(3.25rem + env(safe-area-inset-top, 0px));
+}
+
+.safe-area-bottom {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   REUSABLE BILEŞEN CLASS'LARI
+   ══════════════════════════════════════════════════════════════ */
+
+/* Primary buton */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--primary);
+  box-shadow: 0 8px 24px var(--primary-glow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Ghost buton */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.18s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:active {
+  transform: scale(0.96);
+}
+
+/* Standart input */
+.input-base {
+  width: 100%;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  padding-inline: 1rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border-strong);
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.input-base::placeholder {
+  color: var(--text-muted);
+}
+
+.input-base:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-dim);
+}
+
+/* iOS Safari date/time input taşma önleyici */
+input[type="date"],
+input[type="time"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Tarayıcı Otomatik Doldurma (Autofill) Renk & İkon Çakışma Düzeltmesi */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--text-primary) !important;
+  caret-color: var(--text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Subtle Glassmorphism efekti */
+.glass {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.glass-nav {
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  background: var(--nav-bg);
+  border: 1px solid var(--border-strong);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════════════════════ */
+.overflow-y-auto,
+.overflow-x-auto,
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FLOWDAY "HORIZON FLOW" ARKA PLAN SİSTEMİ
+   Gece (Obsidian Twilight) & Gündüz (Warm Daylight Paper)
+   Saf CSS + Satır İçi SVG · 60fps · Pil Dostu · Sıfır Harici Varlık
+   ══════════════════════════════════════════════════════════════ */
+
+.flowday-bg-root {
+  position: fixed;
+  top: -64px;
+  right: 0;
+  bottom: -140px;
+  left: 0;
+  min-height: 120lvh;
+  background-color: var(--bg);
+  transition: background-color 260ms ease;
+}
+
+.flowday-bg-canvas {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-gradient);
+  transition: background 280ms ease;
+}
+
+.flowday-bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  transition: background 280ms ease, opacity 280ms ease;
+}
+
+.flowday-bg-orb-primary {
+  top: -4%;
+  left: -14%;
+  width: min(76vw, 560px);
+  height: min(76vw, 560px);
+  background: var(--bg-orb-1);
+  animation: horizonDriftPrimary 26s ease-in-out infinite alternate;
+}
+
+.flowday-bg-orb-secondary {
+  bottom: 14%;
+  right: -14%;
+  width: min(70vw, 500px);
+  height: min(70vw, 500px);
+  background: var(--bg-orb-2);
+  animation: horizonDriftSecondary 32s ease-in-out infinite alternate;
+}
+
+/* Planlayıcı defteri nokta ızgarası (kenarlara doğru yumuşak vinyet maskeli) */
+.flowday-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--bg-pattern-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 42%, #000 35%, transparent 100%);
+  opacity: 0.9;
+  transition: opacity 260ms ease;
+}
+
+/* FlowDay akış konturu (hafif mimari ufuk çizgisi) */
+.flowday-bg-contour {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+/* Sekme arka plandayken veya düşük güçlü cihazlarda hareketi tamamen durdur */
+.flowday-bg-static .flowday-bg-orb {
+  animation: none !important;
+  will-change: auto;
+}
+
+@keyframes horizonDriftPrimary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(28px, 22px, 0) scale(1.06);
+  }
+}
+
+@keyframes horizonDriftSecondary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(-24px, -18px, 0) scale(1.05);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GÖREV TAMAMLAMA & ONAYLAMA EFEKTLERİ (Satisfaction & Delight)
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1. Checkbox Elastik Yaylanma */
+@keyframes check-elastic {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(0.82);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+
+  75% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-check-elastic {
+  animation: check-elastic 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 2. Dışa Genişleyen Başarı Halkası (Ripple Wave) */
+@keyframes ripple-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+
+  60% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-ripple-ring {
+  animation: ripple-ring 0.5s ease-out forwards;
+}
+
+/* 3. Tik İkonu Çizilme Animasyonu */
+@keyframes checkmark-draw {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-checkmark-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: checkmark-draw 0.32s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+/* 4. Mikro Parçacık Patlaması (Sparkle Burst) */
+@keyframes sparkle-burst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--tx, 14px), var(--ty, -14px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.animate-sparkle-burst {
+  animation: sparkle-burst 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 5. Kart Üzerinden Geçen Zümrüt Işık Dalgası */
+@keyframes complete-sheen {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-complete-sheen {
+  animation: complete-sheen 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 6. Dinamik Strikethrough Çizgi Animasyonu */
+@keyframes strike-draw {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-strike-draw {
+  transform-origin: left center;
+  animation: strike-draw 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 7. Geri Al Toast 5sn İlerleme Çubuğu */
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-toast-countdown {
+  transform-origin: left center;
+  animation: toast-countdown 5s linear forwards;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DİĞER MİKRO-ANİMASYONLAR
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.94) translateY(-4px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes task-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-task-in {
+  animation: task-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Float animasyonu — EmptyState için */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Tema geçiş animasyonu */
+@keyframes theme-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(0.82);
+  }
+
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-theme-toggle {
+  animation: theme-spin 0.4s ease-in-out;
+}
+
+/* Odak modu nefes alma animasyonu */
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ERİŞİLEBİLİRLİK: PREFERS-REDUCED-MOTION DESTEĞİ
+   ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flowday-bg-orb {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PWA STANDALONE & iOS ZOOM ENGELİ
+   ══════════════════════════════════════════════════════════════ */
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Mobilde 60fps ve pil verimliliği için ortam ışıklarını hafifçe sadeleştir */
+  .flowday-bg-orb-primary {
+    width: 88vw;
+    height: 88vw;
+  }
+
+  .flowday-bg-orb-secondary {
+    width: 82vw;
+    height: 82vw;
+  }
+}

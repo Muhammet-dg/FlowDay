@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- PWA & iOS Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlowDay" />
+  <meta id="dynamic-theme-color" name="theme-color" content="#16151E" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16151E" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3E9DC" />
+  <meta name="msapplication-TileColor" content="#16151E" />
+
+  <!-- SEO -->
+  <title>FlowDay — Günlük Planlayıcı</title>
+  <meta name="description" content="FlowDay - Minimal, odaklı kişisel görev ve günlük planlayıcı." />
+
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Lokal PWA Font Preload (Sora & Figtree Variable — Çevrimdışı Uyumlu) -->
+  <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/figtree-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/sora-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
